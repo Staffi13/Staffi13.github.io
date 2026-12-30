@@ -1,0 +1,15 @@
+---
+import {ArrowUpRight,Bot} from '@lucide/astro';
+const {en=false}=Astro.props;
+---
+<div class="cards grid md:grid-cols-2 gap-5">
+ <a href="/projects/norsia-gg/" class="project game">
+  <div class="flex justify-between items-start"><img src="/favicon.svg" width="56" height="56" loading="lazy" alt=""/><ArrowUpRight/></div>
+  <div><small>Windows &nbsp; / &nbsp; Android</small><h3>Norsia.GG</h3>
+  <p>{en?'Accept a League of Legends match from your phone, choose a champion and review the game on your PC.':'League of Legends maçını telefondan kabul et, şampiyonunu seç ve maç sonrasında performansını bilgisayarında incele.'}</p></div>
+ </a>
+ <a href="/projects/discord-bot/" class="project bot">
+  <div class="flex justify-between items-start"><span class="bot-icon"><Bot size={31}/></span><ArrowUpRight/></div>
+  <div><small>Discord</small><h3>Discord Bot</h3><p>{en?'My bot project for Discord servers. The code and installation details are not public.':'Discord sunucuları için geliştirdiğim bot projesi. Kaynak kodunu ve kurulum ayrıntılarını paylaşmıyorum.'}</p></div>
+ </a>
+</div>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">
+<defs>
+ <linearGradient id="plate" x2=".8" y2="1"><stop stop-color="#14334d"/><stop offset=".54" stop-color="#09172b"/><stop offset="1" stop-color="#101537"/></linearGradient>
+ <linearGradient id="ice" x2=".32" y2="1"><stop stop-color="#aefff7"/><stop offset=".48" stop-color="#3af5ef"/><stop offset="1" stop-color="#00b5ff"/></linearGradient>
+ <linearGradient id="wave" x2="0" y2="1"><stop stop-color="#38fff1"/><stop offset=".62" stop-color="#2287ff"/><stop offset="1" stop-color="#6464ff"/></linearGradient>
+ <linearGradient id="fold" x2="1" y2=".85"><stop stop-color="#bcfff7"/><stop offset=".55" stop-color="#36e4ff"/><stop offset="1" stop-color="#4792ff"/></linearGradient>
+</defs>
+<rect x="1" y="1" width="126" height="126" rx="30" fill="url(#plate)" stroke="#26516c" stroke-width="2"/>
+<g transform="translate(9 0) skewX(-8)">
+<path d="M25 105V24H47V86Z" fill="url(#ice)"/>
+<path d="M25 24H47V72L25 44Z" fill="#0369ac" opacity=".58"/>
+<path d="M81 42L103 23V104H81Z" fill="url(#wave)"/>
+<path d="M81 56L103 84V104H81Z" fill="#0b3188" opacity=".72"/>
+<path d="M25 24H50L103 104H78Z" fill="url(#fold)"/>
+</g></svg>

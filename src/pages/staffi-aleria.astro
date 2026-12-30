@@ -1,0 +1,11 @@
+---
+import Article from '../components/Article.astro';
+import {bio,github} from '../site';
+---
+<Article path="/staffi-aleria/" heading="Staffi Aleria kimdir?" intro={bio}>
+ <h2>Bir oyunu iki cihazdan takip etmek</h2>
+ <p>League of Legends’da sıra beklerken bilgisayarın başından kalktığında maç bildirimini kaçırabilirsin. <a href="/projects/norsia-gg/">Norsia.GG</a> ile bu bildirimi telefona taşıdım. Maç kabul edildikten sonra da şampiyon seçimine aynı ekrandan devam edebilirsin.</p>
+ <h2>Nasıl çalışıyorum?</h2>
+ <p>Windows tarafında Python ve pywebview, arayüzde React ve TypeScript, Android uygulamasında Java kullanıyorum. <a href="/norsia/">Norsia</a> markası altında geliştirdiğim uygulamada kullanıcı arayüzü, cihaz bağlantısı ve otomasyon bir arada çalışıyor.</p>
+ <p>Otomasyon alanındaki diğer çalışmam <a href="/projects/discord-bot/">Discord Bot</a>. Herkese açık çalışmalarımı <a href={github}>Staffi13 GitHub profilimde</a> paylaşıyorum.</p>
+</Article>

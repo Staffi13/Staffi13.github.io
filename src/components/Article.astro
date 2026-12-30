@@ -1,0 +1,13 @@
+---
+import Layout from './Layout.astro';
+import {type Route} from '../site';
+interface Props {path:Route; heading:string; intro:string}
+const {path,heading,intro}=Astro.props;
+---
+<Layout path={path}>
+ <article class="wrap article">
+  <h1>{heading}<span>{heading.endsWith('?')?'':'.'}</span></h1>
+  <p class="lead">{intro}</p>
+  <slot/>
+ </article>
+</Layout>

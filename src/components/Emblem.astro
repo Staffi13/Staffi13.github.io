@@ -1,0 +1,58 @@
+---
+const ticks=Array.from({length:120},(_,i)=>i*3);
+const dust=Array.from({length:132},(_,i)=>({
+ x: 25+((i*1747)%608),y:45+((i*i*887+i*31)%424),r:i%8===0?1.45:.7,o:.14+(i%7)*.086
+}));
+---
+<svg viewBox="0 0 660 550" class="emblem" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="wing" x1="0" y1="0" x2=".28" y2="1"><stop stop-color="#01192c"/><stop offset=".32" stop-color="#007083"/><stop offset=".72" stop-color="#0de4e4"/><stop offset="1" stop-color="#acfffe"/></linearGradient>
+  <linearGradient id="fin" x2=".38" y2="1"><stop stop-color="#e1fff9"/><stop offset=".19" stop-color="#51fff0"/><stop offset=".47" stop-color="#05ceef"/><stop offset=".74" stop-color="#04639c"/><stop offset="1" stop-color="#020f25"/></linearGradient>
+  <linearGradient id="ribbon" x1=".22" y1="0" x2=".83" y2="1"><stop stop-color="#d5fffc"/><stop offset=".14" stop-color="#69fff1"/><stop offset=".49" stop-color="#11dbe5"/><stop offset=".74" stop-color="#10abe8"/><stop offset="1" stop-color="#307ffc"/></linearGradient>
+  <linearGradient id="metal" x2="1" y2=".2"><stop stop-color="#1a769d"/><stop offset=".3" stop-color="#021828"/><stop offset=".5" stop-color="#1f4b64"/><stop offset=".72" stop-color="#015172"/><stop offset="1" stop-color="#8afbed"/></linearGradient>
+  <linearGradient id="side" x1="0" x2=".25" y2="1"><stop stop-color="#82ffff"/><stop offset=".13" stop-color="#087ba0"/><stop offset=".32" stop-color="#052f44"/><stop offset=".78" stop-color="#020e25"/><stop offset="1" stop-color="#175ab6"/></linearGradient>
+  <linearGradient id="shine" x1=".8" y1="0" x2=".15" y2="1"><stop stop-color="white" stop-opacity=".95"/><stop offset=".43" stop-color="#ceffff" stop-opacity="0"/><stop offset=".71" stop-color="#c0fff8" stop-opacity=".02"/><stop offset="1" stop-color="#dbeaff" stop-opacity=".42"/></linearGradient>
+  <radialGradient id="beam"><stop stop-color="#57fff8" stop-opacity=".65"/><stop offset=".34" stop-color="#00e4ec" stop-opacity=".18"/><stop offset="1" stop-color="#09a5be" stop-opacity="0"/></radialGradient>
+  <linearGradient id="arc"><stop stop-color="#4e82ff"/><stop offset=".22" stop-color="#008caa"/><stop offset=".45" stop-color="#c3fffd"/><stop offset=".71" stop-color="#04cee4"/><stop offset="1" stop-color="#206894"/></linearGradient>
+  <linearGradient id="hair" x2="0" y2="1"><stop stop-color="#51e5ef" stop-opacity="0"/><stop offset="1" stop-color="#36f9ff" stop-opacity=".55"/></linearGradient>
+  <pattern id="lines" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-27)"><path d="M0 0V3" stroke="white" opacity=".16" stroke-width=".7"/></pattern>
+ </defs>
+ {dust.map(p=><circle cx={p.x} cy={p.y} r={p.r} fill="#68faff" opacity={p.o}/>)}
+ <g transform="translate(332 464)">
+  <ellipse rx="305" ry="65" fill="url(#beam)" opacity=".63"/>
+  <g transform="scale(1 .184)" stroke="#49dce8">
+   <circle r="280" stroke-opacity=".22" stroke-width="2"/>
+   <circle r="263" stroke-dasharray="3 8" stroke-opacity=".48" stroke-width="3"/>
+   <circle r="230" stroke-opacity=".5" stroke-width="2"/>
+   <circle r="216" stroke-width="6" stroke="url(#arc)" stroke-dasharray="168 15 322 32 235 16 458 111"/>
+   <circle r="191" stroke-opacity=".68" stroke-width="2"/>
+   <circle r="135" stroke-opacity=".25" stroke-width="4"/>
+   {ticks.map(t=><path transform={'rotate('+t+')'} d={t%15?'M243 0h6':'M239 0h14'} opacity={t%15?.42:1} stroke-width={t%15?1:2}/>)}
+  </g>
+  <ellipse rx="183" ry="20" fill="url(#beam)"/>
+ </g>
+ <g stroke="url(#hair)">{[121,144,195,210,222,259,292,380,409,447,484,513,535].map((x,i)=><path d={'M'+x+' '+(240+(i*79)%200)+'V'+(451+i%5*5)} opacity={i%2?.42:.2}/>)}</g>
+ <g class="sculpture" stroke-linejoin="round" transform="translate(-9 0)">
+  <path d="M163 396 206 98 299 98 390 257 405 147 493 77 516 91 469 397 382 413 359 399 271 247 260 337 185 413Z" fill="#031425" stroke="#1d87a9"/>
+  <path d="M163 396 238 325 280 162 298 194 260 337 185 413Z" fill="url(#side)" stroke="#1b93a6"/>
+  <path d="M163 396 238 325 260 337 185 413Z" fill="url(#metal)"/>
+  <path d="M163 396 206 98 284 97 238 325Z" fill="url(#wing)" stroke="#86fff6"/>
+  <path d="M163 396 238 325 235 232Z" fill="#03ffea" opacity=".27"/>
+  <path d="M206 98 272 130 248 258 199 147Z" fill="#001c32" opacity=".5"/>
+  <path d="M171 382 211 111M239 322 257 209" stroke="#dfffff" opacity=".48"/>
+  <path d="M493 77 516 91 469 397 446 383Z" fill="url(#side)" stroke="#47e6fa"/>
+  <path d="M511 91 465 394M506 90 460 390M501 88 455 388" stroke="#69d9ff" stroke-opacity=".35"/>
+  <path d="M405 147 493 77 446 383 376 348Z" fill="url(#fin)" stroke="#89fff9"/>
+  <path d="M405 147 493 77 399 206Z" fill="#efffff" opacity=".24"/>
+  <path d="M396 205 456 316 446 383 378 329Z" fill="#002347" opacity=".58"/>
+  <path d="M210 98 299 98 319 108 445 333 446 383Z" fill="url(#metal)" stroke="#66fdf6"/>
+  <path d="M359 399 446 383 469 397 382 413Z" fill="#0a417c" stroke="#378eff"/>
+  <path d="M206 98H299L446 383 359 399Z" fill="url(#ribbon)" stroke="#bfffff" stroke-width="1.6"/>
+  <path d="M206 98H299L446 383 359 399Z" fill="url(#lines)"/>
+  <path d="M206 98H299L446 383 359 399Z" fill="url(#shine)"/>
+  <path d="M206 98 329 157 299 98Z" fill="#eff" opacity=".14"/>
+  <path d="M359 399 446 383 280 243Z" fill="#0182d0" opacity=".2"/>
+  <path d="M206 98 298 99 366 230M404 148 493 77 481 155M166 379 163 396 231 332" stroke="#edffff" stroke-width="2"/>
+  {[[206,98],[493,77],[163,396],[446,383]].map(([x,y])=><g transform={'translate('+x+' '+y+')'}><ellipse rx="57" ry="12" fill="url(#beam)"/><ellipse rx="15" ry="1.2" fill="url(#beam)"/></g>)}
+ </g>
+</svg>

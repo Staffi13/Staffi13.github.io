@@ -1,0 +1,55 @@
+---
+import {ArrowUpRight,ArrowDown,ArrowRight,Monitor,Smartphone,Gamepad2,Workflow,GitFork,ExternalLink} from '@lucide/astro';
+import {github,app,bio} from '../site';
+import Git from './Git.astro';
+import Emblem from './Emblem.astro';
+import Cards from './Cards.astro';
+import Layout from './Layout.astro';
+interface Props {en?:boolean}
+const {en=false}=Astro.props;
+const t=(tr:string,eng:string)=>en?eng:tr;
+const stack=[
+ [Monitor,t('Masaüstü','Desktop'),'Python, pywebview'],
+ [Smartphone,t('Mobil','Mobile'),'Android, Java'],
+ [Gamepad2,t('Arayüz','Interface'),'React, TypeScript, Tailwind CSS'],
+ [Workflow,t('Otomasyon','Automation'),'Python, WebSocket']
+] as const;
+---
+<Layout path={en?'/en/':'/'}>
+ <section class="hero">
+  <div class="wrap stage">
+   <div class="intro">
+    <p class="eyebrow"><span></span>Founder of Norsia</p>
+    <h1>Staffi Aleria<span>.</span></h1>
+    <p class="role">Software Developer</p>
+    <p class="pitch">{t('Masaüstü ve mobil uygulamalar geliştiriyorum. Norsia ile oyun deneyimini bilgisayardan telefona taşıyorum.','I build desktop and mobile apps. With Norsia, I connect what happens on your PC to the phone in your hand.')}</p>
+    <div class="actions"><a class="btn primary" href="#projects">{t('Projelerimi keşfet','Explore projects')}<ArrowDown size={18}/></a><a class="btn" href={github}><Git/>{t('GitHub profilim','GitHub profile')}</a></div>
+   </div>
+   <div class="art"><Emblem/><a class="art-link" href="/projects/norsia-gg/">Norsia.GG <ArrowUpRight size={15}/></a></div>
+   <a class="down" href="#about"><ArrowDown size={16}/>{t('Aşağı kaydır','Scroll down')}</a>
+  </div>
+ </section>
+ <section id="about" class="wrap split section reveal">
+  <h2><span class="index">01</span>{t('Hakkımda','About me')}</h2>
+  <div><p class="lead">{en?'Hi, I’m Staffi Aleria, also known as Staffi13. I founded Norsia. I work on desktop and mobile applications, gaming technology and automation.':bio}</p>
+  <a class="link" href="/staffi-aleria/">{t('Biyografimi oku','Biography in Turkish')}<ArrowUpRight size={17}/></a></div>
+ </section>
+ <section id="projects" class="wrap section reveal">
+  <div class="section-head"><h2><span class="index">02</span>{t('Öne çıkan projeler','Featured projects')}</h2><a class="link" href="/projects/">{t('Tüm projeler','All projects')}<ArrowRight size={17}/></a></div>
+  <Cards en={en}/>
+ </section>
+ <section class="wrap section reveal">
+  <h2><span class="index">03</span>{t('Kullandığım teknolojiler','My toolkit')}</h2>
+  <div class="tech grid sm:grid-cols-2 lg:grid-cols-4 gap-6">{stack.map(([Icon,label,tools])=><div><Icon size={23}/><h3>{label}</h3><p>{tools}</p></div>)}</div>
+ </section>
+ <section id="brand" class="wrap section split reveal">
+  <h2><span class="index">04</span>Norsia</h2>
+  <div><p class="lead">{t('Norsia’yı oyun sırasında farklı cihazlarda ihtiyaç duyduğum araçları bir araya getirmek için kurdum. Norsia.GG’de maç kabulünden klip kaydına kadar bu akışı tek bir uygulamada topladım.','I founded Norsia to bring my gaming tools together across devices. Norsia.GG connects match acceptance, champion selection and video clips in one companion app.')}</p><a class="link" href="/norsia/">{t('Marka hakkında','About Norsia in Turkish')}<ArrowUpRight size={17}/></a></div>
+ </section>
+ <section class="wrap section split reveal">
+  <h2><span class="index">05</span>{t('GitHub çalışmaları','On GitHub')}</h2>
+  <div class="rows">{[[github,'Staffi13'],[app,'Staffi13 / Norsia-GG']].map(([href,name])=><a href={href}><GitFork size={18}/>{name}<ExternalLink size={17}/></a>)}</div>
+ </section>
+ <section id="contact" class="wrap section split reveal"><h2><span class="index">06</span>{t('İletişim','Contact')}</h2>
+ <div><p class="lead">{t('Norsia.GG için bir fikrin mi var? GitHub üzerinden bana ulaşabilirsin.','Have feedback on Norsia.GG? Get in touch on GitHub.')}</p><a href={en?app+'/issues':'/contact/'} class="link">{t('İletişim seçenekleri','Send feedback')}<ArrowUpRight size={17}/></a></div></section>
+</Layout>

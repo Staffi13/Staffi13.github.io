@@ -1,0 +1,21 @@
+---
+import Article from '../../components/Article.astro';
+import {Picture} from 'astro:assets';
+import clips from '../../assets/clips.png';
+import {Download} from '@lucide/astro';
+import {app,downloads} from '../../site';
+---
+<Article path="/projects/norsia-gg/" heading="Norsia.GG" intro="League of Legends için geliştirdiğim Windows ve Android yardımcısı. Maçı telefondan kabul et, takımına göre hazırlık yap ve oyun sonrasında kliplerine geri dön.">
+ <div class="actions">{downloads.map(({os,url,format},i)=><a class:list={['btn',{primary:!i}]} href={url}><Download size={17}/>{os} · {format}</a>)}</div>
+ <h2>Maçtan önce</h2>
+ <p>Telefonuna gelen maç bildirimini kabul et. Şampiyonunu seç, banını yap ve rünlerini düzenle. Norsia.GG, iki takımın seçimlerine göre rün ve eşya önerilerini gerekçeleriyle birlikte sunar.</p>
+ <h2>Maçtan sonra</h2>
+ <p>Maç geçmişinden KDA oranını, dakika başına minyon sayını ve eşya dizilimini incele. Ücretsiz klip kaydı için <strong>Klipler → Otomatik kayıt</strong> seçeneğini aç. Ölüm veya skor anlarını seçerek videoları bilgisayarına kaydedebilirsin.</p>
+ <figure><Picture src={clips} widths={[480,840,1366]} sizes="(max-width: 920px) 92vw, 860px" formats={['avif','webp']} fallbackFormat="png" loading="lazy" alt="Norsia.GG klip ekranında kayıt ayarları, disk kullanımı ve test videosu"/><figcaption>Windows uygulamasında beş saniyelik test klibinin oynatılması.</figcaption></figure>
+ <h2>Telefon ve bilgisayar nasıl eşleşir?</h2>
+ <ol><li>Windows uygulamasını aç ve League of Legends istemcisinde oturum aç.</li><li>Bilgisayarı ve Android telefonu aynı yerel ağa bağla. Bilgisayar Ethernet kullanabilir.</li><li>Bilgisayardaki <strong>Telefon</strong> bölümünü aç. Android’de <strong>QR ile Bağlan</strong> seçeneğiyle kodu tara.</li></ol>
+ <p>Sonraki açılışlarda telefon eşleşen bilgisayara yeniden bağlanır. Norsia.GG açık Riot oturumunu kullanır ve Riot şifreni istemez.</p>
+ <h2>Norsia.GG geliştiricisi kim?</h2>
+ <p>Uygulamayı <a href="/norsia/">Norsia</a> markasının kurucusu <a href="/staffi-aleria/">Staffi Aleria</a> geliştirdi. Norsia.GG bağımsız bir projedir. Riot Games ile bağlantısı yoktur.</p>
+ <p><a href={app}>GitHub deposu</a> · <a href="/contact/">Geri bildirim gönder</a></p>
+</Article>

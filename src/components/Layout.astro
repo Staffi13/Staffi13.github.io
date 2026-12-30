@@ -1,0 +1,69 @@
+---
+import {Menu,X,Globe,ArrowUp,ChevronRight,ArrowUpRight} from '@lucide/astro';
+import {github,pages,schema,type Route} from '../site';
+import Git from './Git.astro';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/manrope';
+import '../styles/site.css';
+interface Props {path:Route}
+const {path}=Astro.props;
+const en=path==='/en/',home=en||path==='/',error=path==='/404/';
+const [,title,description]=pages[path];
+const canonical=new URL(path,Astro.site);
+const labels=en?['Home','About','Projects','Norsia','Contact']:['Ana sayfa','Hakkımda','Projeler','Norsia','İletişim'];
+const links=en?['/en/','#about','#projects','#brand','#contact']:['/','/staffi-aleria/','/projects/','/norsia/','/contact/'];
+const crumbs:Route[]=home?[path]:path.startsWith('/projects/')&&path!=='/projects/'?['/','/projects/',path]:['/',path];
+const image=new URL('/social.png',Astro.site);
+const verification=import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
+---
+<!doctype html>
+<html lang={en?'en':'tr'}>
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{title}</title><meta name="description" content={description}/>
+{error?<meta name="robots" content="noindex,follow"/>:<link rel="canonical" href={canonical}/>}
+{home && [['tr','/'],['en','/en/'],['x-default','/']].map(([lang,p])=><link rel="alternate" hreflang={lang} href={new URL(p,Astro.site)}/>)}
+{verification && path==='/' && <meta name="google-site-verification" content={verification}/>}
+<meta name="theme-color" content="#070a0f"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/><link rel="apple-touch-icon" href="/icon-192.png"/><link rel="manifest" href="/site.webmanifest"/>
+<meta property="og:site_name" content="Staffi Aleria"/><meta property="og:type" content={path==='/staffi-aleria/'?'profile':'website'}/>
+<meta property="og:locale" content={en?'en_US':'tr_TR'}/><meta property="og:title" content={title}/>
+<meta property="og:description" content={description}/><meta property="og:url" content={canonical}/>
+<meta property="og:image" content={image}/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Staffi Aleria · Founder of Norsia"/>
+<meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={title}/>
+<meta name="twitter:description" content={description}/><meta name="twitter:image" content={image}/>
+{!error && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema(path,Astro.site!,crumbs))}/>}
+</head>
+<body id="top">
+<a class="skip" href="#main">{en?'Skip to content':'İçeriğe geç'}</a>
+<header><div class="wrap bar">
+ <a class="logo" href={links[0]}><svg viewBox="12 20 102 90" width="36" height="34" aria-hidden="true"><defs><linearGradient id="mark" x2=".3" y2="1"><stop stop-color="#a4fff9"/><stop offset=".58" stop-color="#1fdfec"/><stop offset="1" stop-color="#2e87ff"/></linearGradient></defs><path d="M18 106 30 24H55L80 74 85 42 110 22 98 104H73L48 54 43 86Z" fill="url(#mark)"/></svg>Staffi<span>13</span></a>
+ <nav id="menu" aria-label={en?'Main':'Ana menü'}>{links.map((url,i)=><a href={url} aria-current={(path===url||(!en&&i===2&&path.startsWith('/projects/')))?'page':undefined}>{labels[i]}</a>)}</nav>
+ <div class="tools">
+  <a class="lang" href={en?'/':'/en/'} aria-label={en?'TR · Türkçe ana sayfa':'EN · English home page'}><Globe size={17}/>{en?'TR':'EN'}</a>
+  <a href={github} class="gh"><Git/>GitHub <ArrowUpRight size={14}/></a>
+  <button class="menu" aria-label={en?'Menu':'Menü'} aria-controls="menu" aria-expanded="false"><Menu/><X/></button>
+ </div>
+</div></header>
+<main id="main">
+{!home && <nav class="wrap crumb" aria-label="Sayfa konumu">{crumbs.map((p,i)=>i===crumbs.length-1?<span aria-current="page">{pages[p][0]}</span>:<><a href={p}>{pages[p][0]}</a><ChevronRight size={14}/></>)}</nav>}
+<slot/>
+</main>
+<footer><div class="wrap flex flex-wrap gap-4 justify-between items-center"><span>© {new Date().getUTCFullYear()} Staffi Aleria</span><a href="#top">{en?'Back to top':'Başa dön'} <ArrowUp size={16}/></a></div></footer>
+<script>
+const button=document.querySelector<HTMLButtonElement>('.menu')!;
+const menu=document.querySelector<HTMLElement>('#menu')!;
+function setOpen(open:boolean){
+ button.setAttribute('aria-expanded',String(open));
+ menu.classList.toggle('open',open);
+}
+button.onclick=()=>{const open=!menu.classList.contains('open');setOpen(open);if(open)menu.querySelector('a')?.focus()};
+document.addEventListener('click',e=>{if(!button.contains(e.target as Node))setOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){setOpen(false);button.focus()}});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
+ const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('arrive');io.unobserve(e.target)}}));
+ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+</script>
+</body></html>
