@@ -113,3 +113,9 @@ figcaption{margin-top:10px;color:var(--sub);font-size:14px}
 @media(max-width:365px){.intro .btn{padding:0 8px;font-size:12px}.logo{font-size:19px}.tools{gap:12px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 
+
+/* Keep anchors clear of the sticky bar and mobile controls easy to tap. */
+:where(main [id], main, section[id]){scroll-margin-top:96px}
+.article,.rows,.split>*{min-width:0;overflow-wrap:anywhere}
+@media(max-width:820px){.menu,.tools .lang{min-width:44px;min-height:44px}.crumb,.actions{flex-wrap:wrap}.bar nav.open{max-height:calc(100dvh - 68px);overflow-y:auto}}
+@media(max-width:420px){.section-head{flex-wrap:wrap;gap:12px}.rows a{font-size:14px}}

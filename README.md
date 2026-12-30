@@ -1,56 +1,45 @@
-# Staffi Aleria
+# Staffi Aleria · Staffi13
 
-Staffi13 kişisel portföyü. Astro, TypeScript, Tailwind CSS ve Lucide ile oluşturulmuş statik site. Uygulamalar ve Discord botunun kaynak kodu bu depoda yer almıyor.
+[Norsia](https://norsia.pages.dev/) · [Biyografi](https://norsia.pages.dev/staffi-aleria/) · [Projeler](https://norsia.pages.dev/projects/) · [English](https://norsia.pages.dev/en/) · [GitHub Pages](https://staffi13.github.io/)
 
-## Yerelde çalıştırma
+Staffi Aleria’nın Astro, TypeScript ve Tailwind CSS ile hazırlanan statik portföyü. [Norsia.GG sürümleri ve eşleştirme rehberi](https://github.com/Staffi13/Norsia-GG) ayrı bir depoda. Botun ve uygulamanın özel kaynak kodları burada bulunmaz.
 
-Node.js 24 ve npm kullan. İlk kurulumda proje klasöründe aşağıdaki komutları çalıştır.
+## Yerel geliştirme
 
-```sh
+Node.js 24 ve npm ile çalışır. Bağımlılıkları kilit dosyasından yükle.
+
+~~~sh
 npm ci
 npm run dev
-```
+~~~
 
-[Yerel siteyi aç](http://localhost:4321/). Üretim önizlemesi için geliştirme sunucusunu durdurup şu komutları çalıştır.
+Türkçe ana sayfa kökte, İngilizce ana sayfa /en/ altında. Sayfa metinleri src/pages ve src/components içinde. Yeni sayfaları src/site.ts içindeki rota listesine ekle. Sitemap derlemesi tanımlı sayfalara karşılık gelen Astro dosyalarını kontrol eder.
 
-```sh
+## Cloudflare Pages
+
+Üretim adresi https://norsia.pages.dev/ olarak ayarlı. SITE_URL değişkeni tanımlanacaksa aynı kökü kullan. Yerel deneme adresini üretim ortamına taşıma. PUBLIC_SITE_MIRROR değerini üretimde boş bırak.
+
+~~~sh
 npm run check
 npm run build
 npm run preview
-```
+~~~
 
-## Yayın
+Önizlemeyi kapattıktan sonra yalnızca dist çıktısını yayımla. Mevcut Pages projesi ve çıktı klasörü wrangler.jsonc içinde tanımlı. Üretim dalı main.
 
-GitHub Pages tercih edildi. Kullanıcı deposu siteyi kök adreste sunar, ayrı bir hosting hesabı gerektirmez. [Astro dağıtım rehberi](https://docs.astro.build/en/guides/deploy/github/).
+~~~sh
+npx wrangler pages deploy dist --project-name norsia --branch main
+~~~
 
-[Canlı site](https://staffi13.github.io/) için kaynak dalı main, statik yayın dalı gh-pages. GitHub Pages, gh-pages dalının kökündeki çıktıyı HTTPS üzerinden sunar. Main değişikliklerinin dağıtımı için aşağıdaki yöntemlerden yalnızca birini kullan.
+## GitHub Pages
 
-### Statik yayın dalı
+main dalı kaynak kodunu, gh-pages dalı statik çıktıyı barındırır. GitHub Pages ayarı gh-pages dalının kök dizinidir. main dalına gönderim tek başına siteyi güncellemez.
 
-GitHub’da Settings → Pages üzerinden Deploy from a branch, gh-pages ve / (root) seç. Yerel .env dosyasına SITE_URL=https://staffi13.github.io yaz. Derlemeyi ve testleri çalıştır. gh-pages dalının ayrı bir çalışma kopyasına yalnızca dist içeriğini aktar. .nojekyll dosyasını koru. Geçerliliğini yitirmiş dosyalar ve hassas bilgiler açısından farkı kontrol edip yalnızca yayın dalına gönder. Ana adresi, robots.txt ve sitemap.xml dosyalarını kontrol et. Yerel geliştirmeye dönerken SITE_URL değişkenini yerel adrese geri al.
+GitHub Pages kopyası için PUBLIC_SITE_MIRROR=true ortam değişkeniyle yeniden derle. Canonical, Open Graph ve hreflang adresleri her iki yayında da norsia.pages.dev üzerindeki eşdeğer sayfaya gider. GitHub kopyasına Google doğrulama etiketini veya IndexNow anahtar dosyasını taşıma. gh-pages için ayrı çalışma ağacına yalnızca yeni statik çıktıyı al ve .nojekyll dosyasını koru.
 
-### GitHub Actions seçeneği
+## Yayın denetimi
 
-Dağıtım dosyası .github/workflows/pages.yml olarak main dalına eklendiğinde Settings → Pages → Source bölümünü GitHub Actions olarak değiştir. Actions → Portfolio üzerinden çalıştır veya main dalına gönder. Derleme başarılı olursa yalnızca dist klasörü yayımlanır. Bu modda gh-pages dalına ayrıca gönderim yapılmaz.
-
-[Cloudflare Pages alternatifi](https://developers.cloudflare.com/pages/framework-guides/deploy-an-astro-site/) için aynı depoyu bağla. Build command olarak `npm run build`, çıktı klasörü olarak `dist`, Node sürümü olarak 24 seç. `SITE_URL` değerini doğrulanmış üretim adresine ayarla. İki alan adı üzerinden aynı içeriği indekslemeye açma.
-
-## Ortam değişkenleri
-
-Yerelde .env.example dosyasını .env olarak kopyalayabilirsin. Otomatik dağıtımda GitHub’da Settings → Secrets and variables → Actions → Variables kullan. Statik yayın modunda değerleri derleme öncesinde yerel .env dosyasında tanımla. Değişikliklerden sonra yeniden derle.
-
-- `SITE_URL` HTTPS ile başlayan site kökü olmalı. Alt dizin kullanılmaz. Yerel varsayılan http://localhost:4321 adresidir.
-- `PUBLIC_GOOGLE_SITE_VERIFICATION` yalnızca Google’ın verdiği herkese açık HTML doğrulama değeridir. Parola, erişim jetonu veya özel anahtar ekleme.
-
-## Google Search Console
-
-1. [Search Console](https://search.google.com/search-console/) üzerinde Google hesabınla oturum aç. URL ön eki türünde mülk olarak sitenin tam HTTPS adresini sonundaki eğik çizgiyle ekle.
-2. [HTML etiketi yöntemini](https://support.google.com/webmasters/answer/9008080?hl=tr) seç. Sadece content alanını yukarıdaki doğrulama değişkenine ekle. Seçtiğin yöntemle yeniden dağıt. Ana sayfa kaynağında google-site-verification etiketini doğrula.
-3. Search Console’a dönüp doğrula. Doğrulamadan sonra etiketi koru.
-4. [Site haritaları](https://support.google.com/webmasters/answer/7451001?hl=tr) ekranında sitemap.xml gönder. URL Denetleme ile ana sayfa, biyografi ve Norsia.GG sayfalarını kontrol et. Gerektiğinde dizine ekleme iste. Dizin ve sıralama Google’a bağlıdır.
-5. Alan adını değiştirirsen önce kontrolünü doğrula. HTTPS ve kalıcı yönlendirmeleri yapılandır, SITE_URL, profil ve depo bağlantılarını değiştir. Yeni mülkü ayrıca doğrula ve site haritasını tekrar gönder.
-
-## İçerik
-
-Sayfa bilgileri ve JSON-LD ilişkileri src/site.ts içinde, sayfa metinleri src/pages ve src/components altında. Norsia.GG indirme bağlantıları GitHub’daki son sürüme gider. Site ana dili Türkçedir. İngilizce ana sayfa /en/ altında bulunur.
-
+- Ana sayfayı, mobil menüyü, dil bağlantılarını ve indirme bağlantılarını kontrol et.
+- [Site haritasını](https://norsia.pages.dev/sitemap.xml), [sitemap indeksini](https://norsia.pages.dev/sitemap-index.xml) ve [robots.txt](https://norsia.pages.dev/robots.txt) yanıtlarını doğrula.
+- Site sahipliğinin devamı için Layout.astro içindeki herkese açık Google doğrulamasını koru. IndexNow doğrulama dosyası da yayınlanabilir. Hesap erişim bilgilerini, özel anahtarları ve .env dosyalarını repoya ekleme.
+- Geri dönüşte Cloudflare Pages üzerinde önceki başarılı dağıtımı seç. GitHub Pages için son yayın commitini geri alan yeni bir commit gönder.

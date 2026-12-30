@@ -19,9 +19,9 @@ const stack=[
  <section class="hero">
   <div class="wrap stage">
    <div class="intro">
-    <p class="eyebrow"><span></span>Founder of Norsia</p>
+    <p class="eyebrow"><span></span>{t("Norsia Kurucusu","Founder of Norsia")}</p>
     <h1>Staffi Aleria<span>.</span></h1>
-    <p class="role">Software Developer</p>
+    <p class="role">{t("Yazılım Geliştirici","Software Developer")}</p>
     <p class="pitch">{t('Masaüstü ve mobil uygulamalar geliştiriyorum. Norsia ile oyun deneyimini bilgisayardan telefona taşıyorum.','I build desktop and mobile apps. With Norsia, I connect what happens on your PC to the phone in your hand.')}</p>
     <div class="actions"><a class="btn primary" href="#projects">{t('Projelerimi keşfet','Explore projects')}<ArrowDown size={18}/></a><a class="btn" href={github}><Git/>{t('GitHub profilim','GitHub profile')}</a></div>
    </div>
@@ -48,7 +48,7 @@ const stack=[
  </section>
  <section class="wrap section split reveal">
   <h2><span class="index">05</span>{t('GitHub çalışmaları','On GitHub')}</h2>
-  <div class="rows">{[[github,'Staffi13'],[app,'Staffi13 / Norsia-GG']].map(([href,name])=><a href={href}><GitFork size={18}/>{name}<ExternalLink size={17}/></a>)}</div>
+  <div class="rows">{[[github,'Staffi13'],[app,'Staffi13 / Norsia-GG'],[github+'/Staffi13.github.io',t('Portföyün kaynak kodu','Portfolio source')]].map(([href,name])=><a href={href}><GitFork size={18}/>{name}<ExternalLink size={17}/></a>)}</div>
  </section>
  <section id="contact" class="wrap section split reveal"><h2><span class="index">06</span>{t('İletişim','Contact')}</h2>
  <div><p class="lead">{t('Norsia.GG için bir fikrin mi var? GitHub üzerinden bana ulaşabilirsin.','Have feedback on Norsia.GG? Get in touch on GitHub.')}</p><a href={en?app+'/issues':'/contact/'} class="link">{t('İletişim seçenekleri','Send feedback')}<ArrowUpRight size={17}/></a></div></section>
