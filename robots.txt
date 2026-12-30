@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://staffi13.github.io/sitemap.xml
