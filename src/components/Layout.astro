@@ -4,6 +4,7 @@ import {github,pages,schema,translations,type Route} from '../site';
 import Git from './Git.astro';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/manrope';
+import headingFont from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import '../styles/site.css';
 interface Props {path:Route}
 const {path}=Astro.props;
@@ -20,6 +21,7 @@ const verification=import.meta.env.PUBLIC_SITE_MIRROR==='true' ? undefined : Ast
 <!doctype html>
 <html lang={en?'en':'tr'}>
 <head>
+<link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin="anonymous"/>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>{title}</title><meta name="description" content={description}/>
 {error?<meta name="robots" content="noindex,follow"/>:<link rel="canonical" href={canonical}/>}
