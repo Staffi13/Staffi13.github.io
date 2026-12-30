@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ~~~
 
-Türkçe ana sayfa kökte, İngilizce ana sayfa /en/ altında. Sayfa metinleri src/pages ve src/components içinde. Yeni sayfaları src/site.ts içindeki rota listesine ekle. Sitemap derlemesi tanımlı sayfalara karşılık gelen Astro dosyalarını kontrol eder.
+Yedi sayfanın Türkçe ve İngilizce sürümleri var. [English portfolio](https://norsia.pages.dev/en/) · [Developer profile](https://norsia.pages.dev/en/staffi-aleria/) · [Projects](https://norsia.pages.dev/en/projects/). Her sayfanın iki dildeki karşılığı src/site.ts içindeki translations işlevinden gelir. Sayfa metinleri src/pages ve src/components içinde. Yeni sayfaları src/site.ts içindeki rota listesine ekle. Sitemap derlemesi tanımlı sayfalara karşılık gelen Astro dosyalarını kontrol eder.
 
 ## Cloudflare Pages
 

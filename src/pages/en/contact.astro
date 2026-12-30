@@ -1,0 +1,10 @@
+---
+import Article from '../../components/Article.astro';
+import {github,app} from '../../site';
+---
+<Article path="/en/contact/" heading="Contact Staffi Aleria" intro="You can find my public work on GitHub under Staffi13. I use GitHub Issues for Norsia.GG bug reports and feature suggestions.">
+ <div class="actions"><a class="btn primary" href={app+'/issues'}>Norsia.GG issues</a><a class="btn" href={github}>Staffi13 on GitHub</a></div>
+ <h2>What to include in a report</h2>
+ <p>Tell me which device you used, the application version and what you expected to happen. For pairing problems, mention whether the Windows computer uses Wi-Fi or Ethernet and which step failed.</p>
+ <p>Issues are public. Remove QR codes, IP addresses and account details before posting a screenshot.</p>
+</Article>

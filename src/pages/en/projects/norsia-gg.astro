@@ -1,0 +1,21 @@
+---
+import Article from '../../../components/Article.astro';
+import {Picture} from 'astro:assets';
+import {Download} from '@lucide/astro';
+import clips from '../../../assets/clips.png';
+import {app,downloads} from '../../../site';
+---
+<Article path="/en/projects/norsia-gg/" heading="Norsia.GG" intro="A Windows and Android companion for League of Legends. Accept a match from your phone, get ready for champion select and review your game on the desktop.">
+ <div class="actions">{downloads.map(({os,url,format},i)=><a class:list={['btn',{primary:!i}]} href={url}><Download size={17}/>{os} · {format}</a>)}</div>
+ <h2>Pair your phone with your PC</h2>
+ <ol><li>Open Norsia.GG on Windows and sign in to the League of Legends client.</li><li>Connect both devices to the same local network. A wired PC and a phone on Wi-Fi can share the same network.</li><li>Open <strong>Telefon</strong> on the PC. Select <strong>QR ile Bağlan</strong> on Android and scan the code with your phone. Keep the pairing code private.</li></ol>
+ <h2>From queue to champion select</h2>
+ <p>When a match is ready, accept the notification on your phone. You can then pick or ban a champion and adjust your runes. Review the suggested runes and items against the champions selected by both teams.</p>
+ <h2>Using the LoL match tracker</h2>
+ <p>Compare two matches of similar length. Look at kills, deaths and assists alongside minions per minute and the items you bought. If you recorded a clip, replay the moment to see what happened before a death or a kill.</p>
+ <p>Open <strong>Klipler → Otomatik kayıt</strong> on Windows to choose which events to record. Try a short test recording before your next match.</p>
+ <figure><Picture src={clips} widths={[480,840,1366]} sizes="(max-width: 920px) 92vw, 860px" formats={['avif','webp']} fallbackFormat="png" loading="lazy" alt="Norsia.GG recording controls, disk usage and clip preview on Windows"/><figcaption>A five-second test clip in the Windows app. The interface shown is in Turkish.</figcaption></figure>
+ <h2>Developer and support</h2>
+ <p>I’m <a href="/en/staffi-aleria/">Staffi Aleria</a>. I develop this app under the <a href="/en/norsia/">Norsia</a> brand. It is an independent project unaffiliated with Riot Games.</p>
+ <p><a href={app}>GitHub releases and documentation</a> · <a href="/en/contact/">Report an issue</a></p>
+</Article>
