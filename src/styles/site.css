@@ -119,3 +119,6 @@ figcaption{margin-top:10px;color:var(--sub);font-size:14px}
 .article,.rows,.split>*{min-width:0;overflow-wrap:anywhere}
 @media(max-width:820px){.menu,.tools .lang{min-width:44px;min-height:44px}.crumb,.actions{flex-wrap:wrap}.bar nav.open{max-height:calc(100dvh - 68px);overflow-y:auto}}
 @media(max-width:420px){.section-head{flex-wrap:wrap;gap:12px}.rows a{font-size:14px}}
+
+/* Navigation target size */
+@media(min-width:821px){.bar nav a{min-height:44px}}
