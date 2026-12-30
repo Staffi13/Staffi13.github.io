@@ -1,4 +1,5 @@
 export const github='https://github.com/Staffi13';
+export const youtube='https://www.youtube.com/@staffi474';
 export const app=github+'/Norsia-GG';
 export const release=app+'/releases/latest';
 export const downloads=[['Windows','EXE'],['Android','APK']].map(([os,format])=>({
@@ -38,7 +39,7 @@ export function schema(path:Route,origin:URL,crumbs:Route[]) {
  const english=path.startsWith('/en/');
  const profile=tr==='/staffi-aleria/';
  const graph:unknown[]=[
-  {'@type':'Person',...author,mainEntityOfPage:profile?ref(path+'#page'):ref('/staffi-aleria/#page'),name:'Staffi Aleria',alternateName:'Staffi13',jobTitle:'Software Developer',url:url('/staffi-aleria/'),sameAs:[github,'https://staffi13.github.io/'],brand,affiliation:org,description:english?'Software developer, founder of Norsia and creator of Norsia.GG.':'Norsia markasının kurucusu ve Norsia.GG geliştiricisi.'},
+  {'@type':'Person',...author,mainEntityOfPage:profile?ref(path+'#page'):ref('/staffi-aleria/#page'),name:'Staffi Aleria',alternateName:'Staffi13',jobTitle:'Software Developer',url:url('/staffi-aleria/'),sameAs:[github,youtube,'https://staffi13.github.io/'],brand,affiliation:org,description:english?'Software developer, founder of Norsia and creator of Norsia.GG.':'Norsia markasının kurucusu ve Norsia.GG geliştiricisi.'},
   {'@type':'Brand',...brand,mainEntityOfPage:tr==='/norsia/'?ref(path+'#page'):ref('/norsia/#page'),name:'Norsia',url:url('/norsia/'),logo:url('/icon-512.png'),description:english?'Software brand founded by Staffi Aleria.':'Staffi Aleria tarafından kurulan yazılım markası.'},
   {'@type':'Organization',...org,name:'Norsia',founder:author,brand,url:url('/norsia/'),logo:url('/icon-512.png'),description:english?'Norsia develops gaming software for Windows and Android.':'Staffi Aleria’nın oyun ve otomasyon projelerini geliştirdiği yazılım markası.'},
   {'@type':'WebSite',...web,name:'Staffi Aleria',url:url('/'),inLanguage:['tr','en'],author,about:author,publisher:author},

@@ -1,6 +1,6 @@
 ---
 import Article from '../components/Article.astro';
-import {bio,github} from '../site';
+import {bio,github,youtube} from '../site';
 ---
 <Article path="/staffi-aleria/" heading="Staffi Aleria kimdir?" intro={bio}>
  <h2>Bir oyunu iki cihazdan takip etmek</h2>
@@ -9,5 +9,6 @@ import {bio,github} from '../site';
  <p>Windows tarafında Python ve pywebview, arayüzde React ve TypeScript, Android uygulamasında Java kullanıyorum. <a href="/norsia/">Norsia</a> markası altında geliştirdiğim uygulamada kullanıcı arayüzü, cihaz bağlantısı ve otomasyon bir arada çalışıyor.</p>
  <p>Otomasyon alanındaki diğer çalışmam <a href="/projects/discord-bot/">Discord Bot</a>. Herkese açık çalışmalarımı <a href={github}>Staffi13 GitHub profilimde</a> paylaşıyorum.</p>
  <h2>Geliştirici profili</h2>
+ <p><a href={youtube}>Staffi Aleria YouTube kanalı</a></p>
  <p><a href={github}>Staffi13</a> hesabımda Norsia.GG sürümlerini ve bu sitenin <a href={github+"/Staffi13.github.io"}>Astro kaynak kodunu</a> bulabilirsin. Portföyüme <a href="https://staffi13.github.io/">GitHub Pages</a> üzerinden de ulaşabilirsin.</p>
 </Article>
